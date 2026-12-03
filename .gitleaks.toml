@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+# Placeholder credentials in the documentation and the fixed test fixture
+# values used by tests/render-test.sh. The dnscrypt key is a public key from
+# the removed dnscrypt-proxy configuration.
+[[allowlists]]
+description = "Documented placeholders and render-test fixtures"
+regexTarget = "secret"
+regexes = [
+  '''0123456789abcdef0123456789abcdef''',
+  '''myuser:(plain-password|mypassword)''',
+  '''wrong:wrong''',
+  '''SUBDOMAIN.*DOH_HTTP_PREFIX''',
+  '''RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3''',
+]
