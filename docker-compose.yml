@@ -14,7 +14,10 @@ services:
       - ${TRAEFIK_DYNAMIC_DIR:-/etc/dokploy/traefik/dynamic}:/traefik-dynamic
 
   blocky:
-    image: spx01/blocky:v0.38.0
+    build:
+      context: ./blocky
+      pull: true
+    image: private-doh-blocky:local
     restart: unless-stopped
     depends_on:
       config-init:
